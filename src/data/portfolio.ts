@@ -1,8 +1,8 @@
 /**
  * Central portfolio data for Pascal Anorue.
- * Every fact on the site comes from this file and from his public GitHub repositories
- * (github.com/dipapus-gif). Nothing here should be added unless it can be checked there.
- * LinkedIn content has not been imported yet.
+ * Facts come from his public GitHub repositories (github.com/dipapus-gif) and from his
+ * LinkedIn profile (roles, dates and certifications he shared as screenshots).
+ * Credential IDs are deliberately not published.
  */
 
 export type Palette = { from: string; via: string; to: string; accent: string };
@@ -15,6 +15,10 @@ export const profile = {
   /** Fictional studio card shown at the very start of the opening sequence. */
   originalLabel: 'AN ANORUE ORIGINAL',
   role: 'Cybersecurity Analyst',
+  headline:
+    'AI-Driven Cybersecurity & Ethical Hacker | AI Security, Agentic Security Engineering & Governance | Full-Stack Web Designer & Developer',
+  location: 'Nigeria',
+  availability: 'Remote & global ready',
   tagline: ['Cybersecurity', 'Ethical Hacking', 'AI Security'],
   intro:
     'A cybersecurity analyst and ethical hacker. I run penetration tests on systems I have written permission to test, deploy the SIEMs that watch for the same attacks, and automate the response.',
@@ -50,15 +54,74 @@ export const education = [
 
 export const experience = [
   {
-    company: 'Networkwalks Academy',
-    role: 'Cybersecurity Intern',
-    place: 'Batch B084',
-    period: 'October – November 2026',
+    company: 'IqraSec Academy',
+    role: 'Web Application / Penetration Testing Intern',
+    place: 'Remote · Scripting and automation',
+    period: 'November – December 2026',
+    points: ['Web application penetration testing, with scripting and automation.'],
+  },
+  {
+    company: 'Networkwalks',
+    role: 'Cyber Security Analyst (Intern)',
+    place: 'Remote · Batch B084',
+    period: 'October – December 2026',
     points: [
       'Built a Kali Linux lab on a custom NAT network, then ran active reconnaissance, WAF detection and password-cracking labs, each published with evidence.',
       'Led a five-day, written-permission black-box penetration test of a hospital web application and delivered a client-style report with six findings, two of them critical.',
       'Wrote up each engagement with scope, methodology, severity ratings and remediation advice.',
     ],
+  },
+  {
+    company: 'TechCrush',
+    role: 'Ethical Hacker',
+    place: 'Nigeria · Hybrid, part-time',
+    period: 'September – December 2026',
+    points: [
+      'Ethical Hacking programme, completed with a Certified Ethical Hacker (CEH) certificate of completion in December 2026.',
+      'Capstone project: WinShield, an anti-ransomware tool.',
+    ],
+  },
+  {
+    company: 'TechCrush',
+    role: 'Cybersecurity Student',
+    place: 'Nigeria · Hybrid, part-time',
+    period: 'July – October 2026',
+    points: ['Cybersecurity foundations on Kali Linux.'],
+  },
+  {
+    company: 'Malak Ventures',
+    role: 'Cloud Security Intern',
+    place: 'Remote',
+    period: 'October – November 2026',
+    points: ['Cloud computing and cyber security risk.'],
+  },
+  {
+    company: 'VulnTech',
+    role: 'Cybersecurity Intern',
+    place: 'India · Remote',
+    period: 'September – October 2026',
+    points: ['Cybersecurity training with Python programming fundamentals.'],
+  },
+  {
+    company: 'Freelance',
+    role: 'Account Manager',
+    place: 'Federal Capital Territory, Nigeria · Self-employed',
+    period: 'May 2023 – September 2026',
+    points: ['Security research and security consulting.'],
+  },
+  {
+    company: 'Opal and Emerald Nigeria Limited',
+    role: 'Administrative Assistant',
+    place: 'Abuja',
+    period: 'January 2021 – February 2023',
+    points: ['Administration and HR, with network security implementation.'],
+  },
+  {
+    company: 'MTN',
+    role: 'Sales Specialist',
+    place: 'Asaba, Delta State',
+    period: 'June 2015 – November 2016',
+    points: ['Sales management and customer service.'],
   },
 ];
 
@@ -339,8 +402,34 @@ export const achievements: Achievement[] = [
 
 export type Certification = { issuer: string; name: string; link: string };
 
-/** Add credentials here once they are confirmed (LinkedIn has not been imported yet). */
-export const certifications: Certification[] = [];
+/** From his LinkedIn profile (26 of 36 credentials shown so far). Credential IDs are not published. */
+export const certifications: Certification[] = [
+  { issuer: 'TechCrush', name: 'Certified Ethical Hacker (CEH) · certificate of completion', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'TechCrush', name: 'Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'VulnTech', name: 'Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'AI Security University', name: 'AI Governance Conference', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'AI Security University', name: 'AI Pen-Testing Conference', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'AI Security University', name: 'Getting Ahead of the Mythos Effect', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'AI Security University', name: 'How to Recover From an AI Breach', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'AI Security University', name: 'LLM Security Fundamentals', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Securiti AI', name: 'AI Security', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'IBM', name: 'AI Fundamentals: Foundations for Understanding AI', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: '365 Data Science', name: 'Intro to AI Agents and Agentic AI', link: 'https://learn.365datascience.com/c/91e9ad171d/' },
+  { issuer: '365 Financial Analyst', name: 'Introduction to Programming Using Python', link: 'https://learn.365financialanalyst.com/c/ebc4894dad/' },
+  { issuer: 'Deloitte', name: 'Australia Cyber Job Simulation', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Cisco Networking Academy', name: 'Security Operations and Defensive Analyst', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Cisco Networking Academy', name: 'Cisco Certified Network Professional (CCNP)', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Cisco Networking Academy', name: 'Introduction to Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Cisco', name: 'Cyber Threat Management', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Simplilearn', name: 'Introduction to CISSP Security Assessment & Testing and Security Operations', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Microsoft', name: 'Career Essentials in Cybersecurity by Microsoft and LinkedIn', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'LinkedIn', name: 'Microsoft Security Copilot', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'LinkedIn', name: 'Cybersecurity Foundations', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'LinkedIn', name: 'Cybersecurity Awareness: Cybersecurity Terminology', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'LinkedIn', name: 'The Cybersecurity Threat Landscape', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'LinkedIn', name: 'Generative AI: From Prompts to Partnership', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'UniAthena', name: 'Basics of Oil & Gas: Reserves, Risk & Value', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+];
 
 export type Skill = { name: string; mono: string; note?: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
