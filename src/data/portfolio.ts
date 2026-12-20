@@ -14,14 +14,14 @@ export const profile = {
   seriesTag: 'THE SERIES',
   /** Fictional studio card shown at the very start of the opening sequence. */
   originalLabel: 'AN ANORUE ORIGINAL',
-  role: 'Cybersecurity Analyst',
+  role: 'Cybersecurity Analyst & Full-Stack Developer',
   headline:
     'AI-Driven Cybersecurity & Ethical Hacker | AI Security, Agentic Security Engineering & Governance | Full-Stack Web Designer & Developer',
   location: 'Nigeria',
   availability: 'Remote & global ready',
-  tagline: ['Cybersecurity', 'Ethical Hacking', 'AI Security'],
+  tagline: ['Cybersecurity', 'Ethical Hacking', 'AI Security', 'Web & App Development'],
   intro:
-    'A cybersecurity analyst and ethical hacker. I run penetration tests on systems I have written permission to test, deploy the SIEMs that watch for the same attacks, and automate the response.',
+    'A cybersecurity analyst and ethical hacker. I run penetration tests on systems I have written permission to test, deploy the SIEMs that watch for the same attacks, and automate the response. I also design and build the web and apps people use, from UI/UX to full-stack code, with content and advertising to launch them.',
   links: {
     linkedin: 'https://www.linkedin.com/in/pascal-anorue-840465375',
     github: 'https://github.com/dipapus-gif',
@@ -34,6 +34,17 @@ export const profile = {
   },
   interests: ['Detection Engineering', 'SOC Automation', 'AI for Security'],
 };
+
+export type Service = { title: string; line: string; proof: string };
+
+/** Work beyond security, from his LinkedIn headline and his own description of his work. */
+export const services: Service[] = [
+  { title: 'UI/UX design', line: 'Interfaces designed to be clear first, from security dashboards to storefronts.', proof: 'SOC Sentinel · Naïade storefront' },
+  { title: 'Full-stack web development', line: 'Front end, back end and database, shipped and deployed.', proof: 'Next.js · React · TypeScript · Postgres · Vercel' },
+  { title: 'App development', line: 'Websites that also ship as installable desktop and Windows apps.', proof: 'Naija Hub · BDAG Explorer · WinShield · SwapPlug' },
+  { title: 'Content development', line: 'Reports, case studies and write-ups that explain technical work in plain language.', proof: 'Client-style pen-test report · lab write-ups' },
+  { title: 'Advertising', line: 'Campaign creative and promotion that gets a product or business noticed.', proof: 'Launch and marketing support' },
+];
 
 export const education = [
   {

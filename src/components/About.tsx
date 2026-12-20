@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { education, experience, profile } from '../data/portfolio';
+import { education, experience, profile, services } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function About() {
@@ -76,6 +76,19 @@ export default function About() {
               </motion.div>
             ))}
           </motion.dl>
+
+          <div className="mt-8">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">Beyond security</p>
+            <ul className="grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2">
+              {services.map((sv) => (
+                <li key={sv.title} className="bg-ink-2 p-5">
+                  <p className="text-base font-semibold text-bone">{sv.title}</p>
+                  <p className="mt-1 text-sm leading-snug text-mist">{sv.line}</p>
+                  <p className="mt-2 text-xs text-smoke">{sv.proof}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="mt-8">
             <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">Interests</p>

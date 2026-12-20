@@ -10,6 +10,7 @@ const chapters: Chapter[] = [
   { tag: 'I break', title: 'Break it, with permission', line: 'A five-day black-box test of a hospital web application chained four weaknesses into a full data breach.', stat: '2', statLabel: 'critical findings in 6', accent: '#ff3d5a' },
   { tag: 'I defend', title: 'Watch it, detect it', line: 'Splunk and Wazuh labs that catch brute force, backdoor accounts and log clearing, mapped to MITRE ATT&CK.', stat: '3', statLabel: 'ATT&CK techniques detected in Splunk', accent: '#ffb547' },
   { tag: 'I automate', title: 'Alert to phone in seconds', line: 'A suspicious file triggers an alert, a VirusTotal lookup, an AI assessment, a ticket and a notification.', stat: 'n8n', statLabel: 'one workflow from alert to phone', accent: '#a78bfa' },
+  { tag: 'I design', title: 'Designed to be used', line: 'UI/UX, full-stack web and app development, with the content and advertising to launch what I build.', stat: '5', statLabel: 'disciplines beyond security', accent: '#7cc4ff' },
   { tag: 'I build', title: 'SOC Sentinel', line: 'One platform for vulnerability scanning, threat detection and incident response, with Splunk, Wazuh and an AI co-pilot.', stat: 'Live', statLabel: 'on the web today', accent: '#2fe3a0' },
 ];
 
