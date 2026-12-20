@@ -405,7 +405,6 @@ export const projects: Project[] = [
       { value: '3', label: 'ways to open it: web, desktop, phone' },
       { value: 'Live', label: 'prices from Binance’s public API' },
     ],
-    github: 'https://github.com/dipapus-gif/TRADING_TOOL_WITH_P2P_APP',
     palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
     motif: 'tenants',
   },
