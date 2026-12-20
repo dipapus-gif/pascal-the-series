@@ -460,8 +460,11 @@ export const achievements: Achievement[] = [
 
 export type Certification = { issuer: string; name: string; link: string };
 
-/** From his LinkedIn profile (30 of 36 credentials shown so far). Credential IDs are not published. */
+/** From his LinkedIn profile (33 of 36 credentials shown so far). Credential IDs are not published. */
 export const certifications: Certification[] = [
+  { issuer: 'UniAthena', name: 'Basics of Python', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'UniAthena', name: 'Basics of Artificial Intelligence', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Simplilearn', name: 'Introduction to Cybercrime', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Fortinet', name: 'Fortinet NSE 1 Certified in Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Fortinet', name: 'Fortinet Cybersecurity and Cloud Fundamentals 1.0 (NSE 1 exam)', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Hackviser', name: 'Certified Cybersecurity Foundations', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
