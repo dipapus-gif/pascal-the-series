@@ -1,3 +1,4 @@
+import { TechIcon, techLogo } from './Brand';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { skillCategories, skillEvidence, type Skill } from '../data/portfolio';
@@ -87,7 +88,7 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
         transition={{ duration: 0.5 }}
         aria-hidden
       >
-        {skill.mono}
+        {techLogo(skill.name) ? <TechIcon label={skill.name} className="h-6 w-6" /> : skill.mono}
       </motion.span>
       <span className="relative mt-4 flex items-center gap-2 text-[15px] font-semibold text-bone">
         {skill.name}

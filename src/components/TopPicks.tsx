@@ -4,6 +4,15 @@ import { topPicks } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 import { PosterBackdrop } from './Poster';
 import { RailButtons } from './Rail';
+import { BrandMark, projectLogo } from './Brand';
+
+const PICK_PROJECT: Record<string, string> = {
+  'SOC Sentinel': 'soc-sentinel',
+  'Splunk SIEM': 'splunk-siem',
+  '0.92 ROC AUC': 'log-anomaly-detector',
+  WinShield: 'winshield',
+  'Naija Hub': 'naija-hub',
+};
 
 export default function TopPicks() {
   const rail = useRef<HTMLDivElement>(null);
@@ -33,7 +42,13 @@ export default function TopPicks() {
                   <PosterBackdrop palette={pick.palette} />
                 </div>
                 <div className="absolute inset-0 flex flex-col justify-between p-3.5">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{pick.label}</span>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{pick.label}</span>
+                    {(() => {
+                      const pl = projectLogo(PICK_PROJECT[pick.title] ?? '');
+                      return pl ? <BrandMark label={pick.title} src={pl.src} logo={pl.logo} round={pl.round} size={36} glow={pick.palette.accent} delay={0.1 + i * 0.04} /> : null;
+                    })()}
+                  </div>
                   <div>
                     <p className="font-display text-[1.75rem] leading-[0.92] tracking-wide text-bone">{pick.title}</p>
                     <p className="mt-1.5 text-[11px] leading-snug text-mist">{pick.detail}</p>

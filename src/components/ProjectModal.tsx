@@ -4,6 +4,7 @@ import { projects, type Project } from '../data/portfolio';
 import { useScrollLock } from '../hooks/smoothScroll';
 import { EASE, Magnetic } from './fx';
 import { ProjectArt } from './Poster';
+import { BrandMark, TechIcon, projectLogo } from './Brand';
 
 const block = {
   hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
@@ -67,7 +68,15 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
             </button>
             <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-10">
               <motion.p className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.34em] text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-                <span className="font-display text-xl tracking-normal text-crimson-2">S</span> ORIGINAL
+                {(() => {
+                  const pl = projectLogo(project.id);
+                  return pl ? (
+                    <BrandMark label={project.title} src={pl.src} logo={pl.logo} round={pl.round} size={72} glow={project.palette.accent} delay={0.25} />
+                  ) : (
+                    <span className="font-display text-xl tracking-normal text-crimson-2">S</span>
+                  );
+                })()}{' '}
+                ORIGINAL
               </motion.p>
               <motion.h2
                 id={`title-${project.id}-modal`}
@@ -178,7 +187,8 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                   <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Tech Stack</h3>
                   <div className="flex flex-wrap gap-2">
                     {project.stack.map((t) => (
-                      <span key={t} className="glass rounded-full px-3 py-1.5 text-sm font-medium text-bone">
+                      <span key={t} className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium text-bone">
+                        <TechIcon label={t} className="h-4 w-4" />
                         {t}
                       </span>
                     ))}
