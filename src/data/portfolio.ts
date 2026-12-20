@@ -21,7 +21,7 @@ export const profile = {
   availability: 'Remote & global ready',
   tagline: ['Cybersecurity', 'Ethical Hacking', 'AI Security', 'Web & App Development'],
   intro:
-    'A cybersecurity analyst and ethical hacker. I run penetration tests on systems I have written permission to test, deploy the SIEMs that watch for the same attacks, and automate the response. I also design and build the web and apps people use, from UI/UX to full-stack code, with content and advertising to launch them.',
+    'A cybersecurity analyst and ethical hacker. I run penetration tests on systems I have written permission to test, deploy the SIEMs that watch for the same attacks, and automate the response. I also design and build the web and apps people use, from UI/UX to full-stack code, with content and advertising to launch them. I trained as a petroleum engineer before moving into cybersecurity, and I am learning Spanish for relocation opportunities.',
   links: {
     linkedin: 'https://www.linkedin.com/in/pascal-anorue-840465375',
     github: 'https://github.com/dipapus-gif',
@@ -39,11 +39,11 @@ export type Service = { title: string; line: string; proof: string };
 
 /** Work beyond security, from his LinkedIn headline and his own description of his work. */
 export const services: Service[] = [
-  { title: 'UI/UX design', line: 'Interfaces designed to be clear first, from security dashboards to storefronts.', proof: 'SOC Sentinel · Naïade storefront' },
+  { title: 'UI/UX design', line: 'Interfaces designed to be clear first, from security dashboards to storefronts.', proof: 'SOC Sentinel · La Liaison storefront' },
   { title: 'Full-stack web development', line: 'Front end, back end and database, shipped and deployed.', proof: 'Next.js · React · TypeScript · Postgres · Vercel' },
-  { title: 'App development', line: 'Websites that also ship as installable desktop and Windows apps.', proof: 'Naija Hub · BDAG Explorer · WinShield · SwapPlug' },
-  { title: 'Content development', line: 'Reports, case studies and write-ups that explain technical work in plain language.', proof: 'Client-style pen-test report · lab write-ups' },
-  { title: 'Advertising', line: 'Campaign creative and promotion that gets a product or business noticed.', proof: 'Launch and marketing support' },
+  { title: 'App development', line: 'Websites that also ship as installable desktop and Windows apps.', proof: 'Naija Hub · BDAG Explorer · WinShield' },
+  { title: 'Content development', line: 'Reports, case studies and write-ups that explain technical work in plain language.', proof: 'Pen-test report · La Liaison product films' },
+  { title: 'Advertising', line: 'Campaign creative and promotion that gets a product or business noticed.', proof: 'La Liaison films · T8 Advertising Agency film' },
 ];
 
 export const education = [
@@ -60,6 +60,13 @@ export const education = [
     degree: 'Capstone project: WinShield anti-ransomware',
     period: '2026',
     score: 'Capstone',
+  },
+  {
+    school: 'Madonna University Nigeria',
+    place: 'Bachelor of Engineering (B.Eng.)',
+    degree: 'Petroleum Engineering',
+    period: 'July 2010 – September 2023',
+    score: 'B.Eng.',
   },
 ];
 
@@ -389,25 +396,6 @@ export const projects: Project[] = [
     palette: { from: '#1a0d02', via: '#8a4a07', to: '#0a0806', accent: '#ffb547' },
     motif: 'flow',
   },
-  {
-    id: 'swapplug-p2p',
-    title: 'SwapPlug P2P',
-    year: '2026',
-    genre: 'Full-Stack • Fintech • Marketplace',
-    logline: 'A peer-to-peer marketplace for crypto and gift cards with escrow-style trades.',
-    stack: ['Next.js', 'Postgres', 'Drizzle', 'Tailwind', 'PWA', 'Electron'],
-    build: [
-      'Traders post offers, open an escrow-style trade, chat inside it and release on payment confirmation, with live prices from Binance’s public API.',
-      'The web app, desktop app and installable phone app all open the same live site, so every trader sees the same offers.',
-    ],
-    features: ['Buy and sell offers', 'In-trade chat', 'Escrow-style release on payment confirmation', 'Installable phone app'],
-    metrics: [
-      { value: '3', label: 'ways to open it: web, desktop, phone' },
-      { value: 'Live', label: 'prices from Binance’s public API' },
-    ],
-    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
-    motif: 'tenants',
-  },
 ];
 
 export type Achievement = {
@@ -472,8 +460,14 @@ export const achievements: Achievement[] = [
 
 export type Certification = { issuer: string; name: string; link: string };
 
-/** From his LinkedIn profile (26 of 36 credentials shown so far). Credential IDs are not published. */
+/** From his LinkedIn profile (30 of 36 credentials shown so far). Credential IDs are not published. */
 export const certifications: Certification[] = [
+  { issuer: 'Fortinet', name: 'Fortinet NSE 1 Certified in Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Fortinet', name: 'Fortinet Cybersecurity and Cloud Fundamentals 1.0 (NSE 1 exam)', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Hackviser', name: 'Certified Cybersecurity Foundations', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Mastercard (Forage)', name: 'Cybersecurity Job Simulation: phishing email simulation', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'OPSWAT Academy', name: 'Introduction to Critical Infrastructure Protection', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
+  { issuer: 'Simplilearn', name: 'Ethical Hacking 101: Beginners guide to Ethical Hacking', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'TechCrush', name: 'Certified Ethical Hacker (CEH) · certificate of completion', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'TechCrush', name: 'Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'VulnTech', name: 'Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
@@ -488,7 +482,6 @@ export const certifications: Certification[] = [
   { issuer: '365 Financial Analyst', name: 'Introduction to Programming Using Python', link: 'https://learn.365financialanalyst.com/c/ebc4894dad/' },
   { issuer: 'Deloitte', name: 'Australia Cyber Job Simulation', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Cisco Networking Academy', name: 'Security Operations and Defensive Analyst', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
-  { issuer: 'Cisco Networking Academy', name: 'Cisco Certified Network Professional (CCNP)', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Cisco Networking Academy', name: 'Introduction to Cybersecurity', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Cisco', name: 'Cyber Threat Management', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
   { issuer: 'Simplilearn', name: 'Introduction to CISSP Security Assessment & Testing and Security Operations', link: 'https://www.linkedin.com/in/pascal-anorue-840465375/details/certifications/' },
@@ -515,6 +508,19 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Universal Forwarder', mono: 'Uf' },
       { name: 'MITRE ATT&CK', mono: 'At' },
       { name: 'n8n', mono: 'n8' },
+    ],
+  },
+  {
+    id: 'web',
+    title: 'Web Design & Development',
+    subtitle: 'Designing and shipping what people use',
+    skills: [
+      { name: 'UI/UX Design', mono: 'Ux' },
+      { name: 'Full-Stack Web Development', mono: 'Fs' },
+      { name: 'Responsive Web Design', mono: 'Rw' },
+      { name: 'App Development', mono: 'Ap' },
+      { name: 'Content Development', mono: 'Cd' },
+      { name: 'Advertising', mono: 'Ad' },
     ],
   },
   {
@@ -582,6 +588,12 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    id: 'spoken',
+    title: 'Spoken Languages',
+    subtitle: 'Learning for relocation',
+    skills: [{ name: 'Spanish · elementary', mono: 'Es' }],
+  },
+  {
     id: 'interests',
     title: 'Next Up',
     subtitle: 'From the lab notes',
@@ -595,6 +607,13 @@ export const skillCategories: SkillCategory[] = [
 
 /** Where each skill appears in the published work. */
 export const skillEvidence: Record<string, string[]> = {
+  'UI/UX Design': ['SOC Sentinel', 'La Liaison storefront'],
+  'Full-Stack Web Development': ['SOC Sentinel', 'Naija Hub', 'La Liaison storefront'],
+  'Responsive Web Design': ['La Liaison storefront'],
+  'App Development': ['Naija Hub', 'WinShield'],
+  'Content Development': ['Hospital pen-test report', 'La Liaison films'],
+  Advertising: ['La Liaison films', 'T8 Advertising Agency film'],
+  'Spanish · elementary': ['Learning on Duolingo'],
   Wazuh: ['Wazuh SIEM Home Lab', 'AI Malware Triage Pipeline'],
   Splunk: ['Splunk SIEM Capstone'],
   'Universal Forwarder': ['Splunk SIEM Capstone'],
@@ -612,16 +631,16 @@ export const skillEvidence: Record<string, string[]> = {
   'scikit-learn': ['AI Log Anomaly Detector'],
   'Isolation Forest': ['AI Log Anomaly Detector'],
   Python: ['AI Log Anomaly Detector'],
-  TypeScript: ['Naija Hub', 'SwapPlug P2P'],
+  TypeScript: ['Naija Hub'],
   'C#': ['WinShield'],
   PowerShell: ['WinShield'],
-  'Next.js': ['Naija Hub', 'SwapPlug P2P'],
+  'Next.js': ['Naija Hub'],
   FastAPI: ['AI Log Anomaly Detector'],
   Streamlit: ['AI Log Anomaly Detector'],
   '.NET 8 · WPF': ['WinShield'],
-  Electron: ['Naija Hub', 'SwapPlug P2P'],
+  Electron: ['Naija Hub'],
   VirtualBox: ['Week 1 lab setup', 'Wazuh SIEM Home Lab'],
-  Postgres: ['Naija Hub', 'SwapPlug P2P'],
+  Postgres: ['Naija Hub'],
   Vercel: ['WinShield', 'Naija Hub'],
   'GitHub Actions': ['WinShield'],
 };
@@ -763,7 +782,7 @@ export const seasons: Season[] = [
       {
         code: 'S04 E03',
         title: 'The Platforms',
-        description: 'Naija Hub and SwapPlug P2P, two full-stack products with web, desktop and phone editions.',
+        description: 'Naija Hub, a full-stack product with web, desktop and phone editions.',
         tags: ['Next.js', 'Postgres'],
         runtime: 'November – December 2026',
         palette: amber,
@@ -799,7 +818,6 @@ export const topPicks: TopPick[] = [
   { label: 'The model', title: '0.92 ROC AUC', detail: 'Isolation Forest on NSL-KDD', palette: jade },
   { label: 'The product', title: 'WinShield', detail: 'Anti-ransomware for Windows', palette: crimson },
   { label: 'The platform', title: 'Naija Hub', detail: 'Next.js • Postgres • AI co-pilot', palette: amber },
-  { label: 'The marketplace', title: 'SwapPlug P2P', detail: 'Escrow-style crypto trades', palette: ocean },
   { label: 'The cloud lab', title: 'Vajra', detail: 'Cloud recon and enumeration', palette: jade },
   { label: 'Next episode', title: 'Active Response', detail: 'Automatic IP blocking in Wazuh', palette: violet },
 ];
@@ -834,7 +852,7 @@ export const introSlides: IntroSlide[] = [
   {
     kicker: 'Projects',
     title: 'Eight Originals',
-    lines: ['Pen test, two SIEMs, AI triage, anomaly detector', 'WinShield, Naija Hub, SwapPlug P2P'],
+    lines: ['Pen test, two SIEMs, AI triage, anomaly detector', 'WinShield, Naija Hub, SOC Sentinel'],
   },
   {
     kicker: 'Current mission',

@@ -2,19 +2,22 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useReducedMotionPref } from '../hooks/useMedia';
 
-type Clip = { id: string; title: string; kind: string; line: string };
+type Clip = { id: string; title: string; kind: string; line: string; audio?: boolean };
 
 export const clips: Clip[] = [
-  { id: 'ad-agency', title: 'Agency spot', kind: 'Advertising film', line: 'A phone rings, a notebook sits on the desk, and the answers come one word at a time.' },
-  { id: 'ad-flyer', title: 'Street promo', kind: 'Advertising film', line: 'A runaway flyer for La Liaison Herbal Skincare, chased down a busy city street.' },
-  { id: 'ad-products', title: 'Product reveal', kind: 'Product film', line: 'Herbal black soap and face repair cream, revealed on slate with stop-and-look type.' },
-  { id: 'ad-billboard', title: 'Billboard launch', kind: 'Advertising film', line: 'La Liaison face repair cream on a city billboard: in stock soon, pre-order now.' },
-  { id: 'site-mobile', title: 'La Liaison, mobile', kind: 'Web design', line: 'The luxury skincare storefront on a phone: full-bleed portraits, a bag and a dark mode.' },
-  { id: 'site-desktop', title: 'La Liaison, desktop', kind: 'Web design', line: 'The same storefront on a laptop: “Skin worth looking closer at.”' },
+  { id: 'ad-agency', title: 'T8 Advertising Agency', kind: 'Advertising film', line: 'A phone rings, a notebook sits on the desk, and the answers come one word at a time.', audio: true },
+  { id: 'ad-flyer', title: 'Street promo', kind: 'Film for La Liaison', line: 'A runaway flyer for La Liaison Herbal Skincare, chased down a busy city street.', audio: true },
+  { id: 'ad-products', title: 'Product reveal', kind: 'Film for La Liaison', line: 'Herbal black soap and face repair cream, revealed on slate with stop-and-look type.', audio: true },
+  { id: 'ad-billboard', title: 'Billboard launch', kind: 'Film for La Liaison', line: 'La Liaison face repair cream on a city billboard: in stock soon, pre-order now.', audio: true },
+  { id: 'site-mobile', title: 'La Liaison, mobile', kind: 'Web design for La Liaison', line: 'The luxury skincare storefront on a phone: full-bleed portraits, a bag and a dark mode.', audio: true },
+  { id: 'site-desktop', title: 'La Liaison, desktop', kind: 'Web design for La Liaison', line: 'The same storefront on a laptop: “Skin worth looking closer at.”' },
 ];
 
-function ReelCard({ c }: { c: Clip }) {
+function ReelCard({ c, active, onToggle }: { c: Clip; active: boolean; onToggle: (id: string) => void }) {
   const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (v.current) v.current.muted = !active;
+  }, [active]);
   useEffect(() => {
     const el = v.current;
     if (!el) return;
@@ -42,6 +45,21 @@ function ReelCard({ c }: { c: Clip }) {
           aria-label={`${c.title}: ${c.line}`}
           className="h-full w-full object-cover"
         />
+        {c.audio && (
+          <button
+            type="button"
+            onClick={() => onToggle(c.id)}
+            aria-pressed={active}
+            aria-label={`${active ? 'Mute' : 'Turn on sound for'} ${c.title}`}
+            data-cursor="link"
+            className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-bone ring-1 ring-white/25 backdrop-blur transition hover:bg-black/80"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M11 5 6 9H3v6h3l5 4V5z" />
+              {active ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="m16 9 5 6m0-6-5 6" />}
+            </svg>
+          </button>
+        )}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/85 to-transparent" />
         <figcaption className="absolute inset-x-0 bottom-0 p-4">
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">{c.kind}</p>
@@ -55,6 +73,8 @@ function ReelCard({ c }: { c: Clip }) {
 
 export default function Reel() {
   const reduced = useReducedMotionPref();
+  const [soundOn, setSoundOn] = useState<string | null>(null);
+  const toggle = (id: string) => setSoundOn((cur) => (cur === id ? null : id));
   const sec = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
@@ -78,7 +98,7 @@ export default function Reel() {
         <span className="h-px w-10 bg-crimson-2" /> The reel
       </p>
       <h2 className="font-display text-[clamp(2rem,4.6vw,3.8rem)] leading-[0.92] tracking-wide text-bone">Advertising films &amp; web design</h2>
-      <p className="mt-2 max-w-xl text-sm text-mist sm:text-base">Product films, street promos and a luxury skincare storefront, made for La Liaison and an advertising agency.</p>
+      <p className="mt-2 max-w-xl text-sm text-mist sm:text-base">Product films, street promos and a luxury skincare storefront, made for my client La Liaison, plus a film for T8 Advertising Agency. Tap the speaker on a film to hear it.</p>
     </div>
   );
 
@@ -88,7 +108,7 @@ export default function Reel() {
         {heading}
         <div className="mt-8 flex gap-5 overflow-x-auto px-[var(--gutter)] pb-4">
           {clips.map((c) => (
-            <ReelCard key={c.id} c={c} />
+            <ReelCard key={c.id} c={c} active={soundOn === c.id} onToggle={toggle} />
           ))}
         </div>
       </section>
@@ -101,7 +121,7 @@ export default function Reel() {
         {heading}
         <motion.div ref={track} style={{ x }} className="flex w-max gap-5 px-[var(--gutter)] will-change-transform">
           {clips.map((c) => (
-            <ReelCard key={c.id} c={c} />
+            <ReelCard key={c.id} c={c} active={soundOn === c.id} onToggle={toggle} />
           ))}
         </motion.div>
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">

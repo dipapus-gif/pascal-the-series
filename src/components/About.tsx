@@ -7,6 +7,8 @@ export default function About() {
     { k: 'Now', v: 'Cybersecurity internship', s: `${education[0].school} · ${education[0].degree.split(' · ')[0]}` },
     { k: 'Role', v: experience[1].role, s: experience[1].period },
     { k: 'Core toolkit', v: 'Wazuh & Splunk', s: 'with Kali Linux and Python' },
+    { k: 'Education', v: 'B.Eng. Petroleum Engineering', s: 'Madonna University Nigeria · 2010 – 2023' },
+    { k: 'Learning', v: 'Spanish', s: 'for relocation opportunities' },
     { k: 'Mentor', v: 'Waqas Karim, CCIE', s: 'Networkwalks Academy' },
   ];
 
