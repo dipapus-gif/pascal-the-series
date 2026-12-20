@@ -5,7 +5,7 @@ import { useReducedMotionPref } from '../hooks/useMedia';
 type Clip = { id: string; title: string; kind: string; line: string; audio?: boolean };
 
 export const clips: Clip[] = [
-  { id: 'ad-agency', title: 'T8 Advertising Agency', kind: 'Advertising film', line: 'A phone rings, a notebook sits on the desk, and the answers come one word at a time.', audio: true },
+  { id: 'ad-agency', title: 'T8 Advertising Agency', kind: 'My agency · Advertising film', line: 'A phone rings, a notebook sits on the desk, and the answers come one word at a time.', audio: true },
   { id: 'ad-flyer', title: 'Street promo', kind: 'Film for La Liaison', line: 'A runaway flyer for La Liaison Herbal Skincare, chased down a busy city street.', audio: true },
   { id: 'ad-products', title: 'Product reveal', kind: 'Film for La Liaison', line: 'Herbal black soap and face repair cream, revealed on slate with stop-and-look type.', audio: true },
   { id: 'ad-billboard', title: 'Billboard launch', kind: 'Film for La Liaison', line: 'La Liaison face repair cream on a city billboard: in stock soon, pre-order now.', audio: true },
@@ -98,7 +98,7 @@ export default function Reel() {
         <span className="h-px w-10 bg-crimson-2" /> The reel
       </p>
       <h2 className="font-display text-[clamp(2rem,4.6vw,3.8rem)] leading-[0.92] tracking-wide text-bone">Advertising films &amp; web design</h2>
-      <p className="mt-2 max-w-xl text-sm text-mist sm:text-base">Product films, street promos and a luxury skincare storefront, made for my client La Liaison, plus a film for T8 Advertising Agency. Tap the speaker on a film to hear it.</p>
+      <p className="mt-2 max-w-xl text-sm text-mist sm:text-base">Product films, street promos and a luxury skincare storefront, made for my client La Liaison and for my own agency, T8 Advertising Agency. Tap the speaker on a film to hear it.</p>
     </div>
   );
 

@@ -43,7 +43,7 @@ export const services: Service[] = [
   { title: 'Full-stack web development', line: 'Front end, back end and database, shipped and deployed.', proof: 'Next.js · React · TypeScript · Postgres · Vercel' },
   { title: 'App development', line: 'Websites that also ship as installable desktop and Windows apps.', proof: 'Naija Hub · BDAG Explorer · WinShield' },
   { title: 'Content development', line: 'Reports, case studies and write-ups that explain technical work in plain language.', proof: 'Pen-test report · La Liaison product films' },
-  { title: 'Advertising', line: 'Campaign creative and promotion that gets a product or business noticed.', proof: 'La Liaison films · T8 Advertising Agency film' },
+  { title: 'Advertising', line: 'Campaign creative and promotion that gets a product or business noticed.', proof: 'La Liaison films · T8 Advertising Agency (my agency)' },
 ];
 
 export const education = [
@@ -612,7 +612,7 @@ export const skillEvidence: Record<string, string[]> = {
   'Responsive Web Design': ['La Liaison storefront'],
   'App Development': ['Naija Hub', 'WinShield'],
   'Content Development': ['Hospital pen-test report', 'La Liaison films'],
-  Advertising: ['La Liaison films', 'T8 Advertising Agency film'],
+  Advertising: ['La Liaison films', 'T8 Advertising Agency (my agency)'],
   'Spanish · elementary': ['Learning on Duolingo'],
   Wazuh: ['Wazuh SIEM Home Lab', 'AI Malware Triage Pipeline'],
   Splunk: ['Splunk SIEM Capstone'],
