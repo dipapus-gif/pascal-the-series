@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { achievements, certifications } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 import { RailButtons } from './Rail';
-import { BrandMark, IssuerMarquee, issuerLogo } from './Brand';
+import { BrandMark, IssuerMarquee, issuerImage, issuerLogo } from './Brand';
 
 function Laurel({ side }: { side: 'l' | 'r' }) {
   return (
@@ -89,7 +89,7 @@ export default function Achievements() {
                 transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <BrandMark label={c.issuer} logo={issuerLogo(c.issuer)} size={46} delay={Math.min(i, 6) * 0.05} />
+                  <BrandMark label={c.issuer} logo={issuerLogo(c.issuer)} src={issuerImage(c.issuer)} size={46} delay={Math.min(i, 6) * 0.05} />
                   <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
                 </div>
                 <span className="mt-4 block text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>

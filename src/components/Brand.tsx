@@ -19,6 +19,9 @@ export const issuerLogo = (issuer: string): Logo | undefined => {
   return hit ? LOGOS[hit[1]] : undefined;
 };
 
+/** Issuers whose mark is a bundled image rather than inline artwork. */
+export const issuerImage = (issuer: string): string | undefined => (/deloitte/i.test(issuer) ? '/assets/logos/deloitte.png' : undefined);
+
 const TECH: [RegExp, string][] = [
   [/^c#/i, 'csharp'],
   [/\.net/i, 'dotnet'],
@@ -184,7 +187,7 @@ export function IssuerMarquee({ issuers }: { issuers: string[] }) {
       <motion.div ref={row} style={{ x }} className="flex w-max items-center gap-8 pr-8">
         {items.map((name, i) => (
           <div key={name + i} className="flex items-center gap-3" aria-hidden={i >= issuers.length}>
-            <BrandMark label={name} logo={issuerLogo(name)} size={40} delay={0} />
+            <BrandMark label={name} logo={issuerLogo(name)} src={issuerImage(name)} size={40} delay={0} />
             <span className="whitespace-nowrap text-sm font-medium text-mist">{name}</span>
           </div>
         ))}
