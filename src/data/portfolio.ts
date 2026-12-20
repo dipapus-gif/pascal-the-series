@@ -138,11 +138,44 @@ export type Project = {
   features: string[];
   metrics: Metric[];
   github?: string;
+  /** Deployed site, when there is one. */
+  live?: string;
+  /** Real screenshots of the work, shown in the project modal. */
+  shots?: { src: string; caption: string }[];
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
 };
 
 export const projects: Project[] = [
+  {
+    id: 'soc-sentinel',
+    title: 'SOC Sentinel',
+    year: '2026',
+    genre: 'Security Platform • SIEM • AI Co-pilot',
+    logline: 'One platform for vulnerability scanning, threat detection and incident response, built for SOC analysts, pentesters and bug bounty hunters.',
+    stack: ['Nmap-style scanning', 'MITRE ATT&CK', 'Splunk', 'Wazuh', 'AI co-pilot', 'Netlify'],
+    build: [
+      'Designed and built a single command center that brings together nmap-style port scanning, TLS certificate checks and MITRE ATT&CK mapping, so an analyst can detect, investigate and respond from one place.',
+      'Connected it to the two SIEMs I run in my labs, Splunk and Wazuh, and added an AI co-pilot to help investigate alerts.',
+      'Published it as a live site with a dashboard, a one-click vulnerability scan and a Responsible Use page that states what the tool is for.',
+    ],
+    features: [
+      'Vulnerability scanner: port scanning and TLS certificate checks',
+      'MITRE ATT&CK mapping',
+      'Splunk and Wazuh SIEM integrations',
+      'AI co-pilot for investigation',
+      'Dashboard, workflow and Responsible Use pages',
+    ],
+    metrics: [
+      { value: '2', label: 'SIEMs integrated: Splunk and Wazuh' },
+      { value: '3', label: 'jobs in one place: scan, detect, respond' },
+      { value: 'Live', label: 'deployed on Netlify' },
+    ],
+    live: 'https://socsentinelpca.netlify.app',
+    shots: [{ src: '/assets/shots/soc-sentinel.webp', caption: 'The SOC Sentinel landing page, live on Netlify.' }],
+    palette: { from: '#021a12', via: '#0a6b4a', to: '#04100c', accent: '#2fe3a0' },
+    motif: 'shield',
+  },
   {
     id: 'hospital-pentest',
     title: 'Hospital Penetration Test',
@@ -170,6 +203,10 @@ export const projects: Project[] = [
       { value: '10', label: 'shareholders exposed' },
     ],
     github: 'https://github.com/dipapus-gif/NETWORKSWALKS-PASCAL-B084-WK4-PROJECT-HOSPITAL-PENETRATION-TESTING',
+    shots: [
+      { src: '/assets/shots/hosp-login.webp', caption: 'Patient portal login page of the test target, during the authentication-bypass testing.' },
+      { src: '/assets/shots/hosp-crack.webp', caption: 'Terminal session cracking the password on a downloaded report during the engagement.' },
+    ],
     palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
     motif: 'shield',
   },
@@ -197,6 +234,10 @@ export const projects: Project[] = [
       { value: '9997', label: 'forwarder port' },
     ],
     github: 'https://github.com/dipapus-gif/SIEM-Deployment-Capstone',
+    shots: [
+      { src: '/assets/shots/siem-events.webp', caption: 'Splunk search showing the failed-password events from the simulated SSH brute force.' },
+      { src: '/assets/shots/siem-search.webp', caption: 'Splunk Enterprise search for Windows security event 4720, the account-creation detection.' },
+    ],
     palette: { from: '#1a0d02', via: '#8a4a07', to: '#0a0806', accent: '#ffb547' },
     motif: 'flow',
   },
@@ -251,6 +292,11 @@ export const projects: Project[] = [
       { value: '70B', label: 'parameter model for triage' },
     ],
     github: 'https://github.com/dipapus-gif/ai-malware-triage-pipeline',
+    shots: [
+      { src: '/assets/shots/triage-flow.webp', caption: 'The n8n workflow: webhook, VirusTotal lookup, analysis, risk classification, then alert and ticket.' },
+      { src: '/assets/shots/triage-exec.webp', caption: 'A successful execution of the triage pipeline in n8n.' },
+      { src: '/assets/shots/triage-alerts.webp', caption: 'High-risk malware alerts arriving on the phone through ntfy.' },
+    ],
     palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'flow',
   },
@@ -277,6 +323,12 @@ export const projects: Project[] = [
       { value: '0.938', label: 'Isolation Forest with flag and service' },
     ],
     github: 'https://github.com/dipapus-gif/AI-Driven-Log-Anomaly-Detector',
+    shots: [
+      { src: '/assets/shots/anom-overview.webp', caption: 'Overview dashboard: alerts by severity, log volume and top ATT&CK techniques.' },
+      { src: '/assets/shots/anom-incidents.webp', caption: 'An investigated incident: SSH brute force that succeeded, with timeline and evidence.' },
+      { src: '/assets/shots/anom-landing.webp', caption: 'The Log Anomaly Detector landing page.' },
+      { src: '/assets/shots/anom-roc.webp', caption: 'ROC curves comparing four models on the NSL-KDD test set.' },
+    ],
     palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
     motif: 'tenants',
   },
@@ -358,6 +410,14 @@ export type Achievement = {
 };
 
 export const achievements: Achievement[] = [
+  {
+    id: 'soc-sentinel',
+    title: 'SOC Sentinel',
+    org: 'Live security platform',
+    detail: 'Scanning, MITRE ATT&CK mapping, Splunk and Wazuh integrations and an AI co-pilot in one command center.',
+    laurel: 'Flagship',
+    link: 'https://socsentinelpca.netlify.app',
+  },
   {
     id: 'hospital-pentest',
     title: '2 Critical Findings',
@@ -721,6 +781,7 @@ export const seasons: Season[] = [
 export type TopPick = { label: string; title: string; detail: string; palette: Palette };
 
 export const topPicks: TopPick[] = [
+  { label: 'The flagship', title: 'SOC Sentinel', detail: 'Scan • ATT&CK • Splunk • Wazuh • AI', palette: jade },
   { label: 'The big case', title: 'Hospital Pen Test', detail: '6 findings • 2 critical', palette: crimson },
   { label: 'The detection', title: 'Wazuh Level 10', detail: '30 failed logins • 1 alert', palette: ocean },
   { label: 'The capstone', title: 'Splunk SIEM', detail: '3 ATT&CK techniques detected', palette: amber },

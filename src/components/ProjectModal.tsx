@@ -91,19 +91,36 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               {project.logline}
             </motion.p>
 
-            {project.github && (
+            {(project.github || project.live) && (
               <motion.div variants={block} className="mt-6 flex flex-wrap gap-3">
-                <Magnetic>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="link"
-                    className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
-                  >
-                    GitHub ↗
-                  </a>
-                </Magnetic>
+                {project.live && (
+                  <Magnetic>
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="link"
+                      className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
+                    >
+                      Open live site ↗
+                    </a>
+                  </Magnetic>
+                )}
+                {project.github && (
+                  <Magnetic>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="link"
+                      className={`flex min-h-12 items-center gap-2 rounded-md px-6 text-[15px] font-bold transition ${
+                        project.live ? 'glass text-bone hover:bg-white/10' : 'bg-bone text-ink hover:bg-white'
+                      }`}
+                    >
+                      GitHub ↗
+                    </a>
+                  </Magnetic>
+                )}
               </motion.div>
             )}
 
@@ -127,6 +144,22 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                 ))}
               </div>
             </motion.section>
+
+            {project.shots && project.shots.length > 0 && (
+              <motion.section variants={block} className="mt-12">
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">On Screen</h3>
+                <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:-mx-10 sm:px-10">
+                  {project.shots.map((sh) => (
+                    <figure key={sh.src} className="w-[min(86vw,720px)] shrink-0 snap-start">
+                      <div className="overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
+                        <img src={sh.src} alt={sh.caption} loading="lazy" className="block w-full" />
+                      </div>
+                      <figcaption className="mt-2 text-sm leading-snug text-mist">{sh.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </motion.section>
+            )}
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
               <motion.section variants={block}>
