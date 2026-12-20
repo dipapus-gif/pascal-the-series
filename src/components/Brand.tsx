@@ -20,7 +20,22 @@ export const issuerLogo = (issuer: string): Logo | undefined => {
 };
 
 /** Issuers whose mark is a bundled image rather than inline artwork. */
-export const issuerImage = (issuer: string): string | undefined => (/deloitte/i.test(issuer) ? '/assets/logos/deloitte.png' : undefined);
+const ISSUER_IMG: [RegExp, string][] = [
+  [/deloitte/i, 'deloitte.png'],
+  [/uniathena/i, 'uniathena.webp'],
+  [/ai security university/i, 'aisec.webp'],
+  [/securiti/i, 'securiti.webp'],
+  [/techcrush/i, 'techcrush.webp'],
+  [/365 data/i, '365ds.webp'],
+  [/365 financial/i, '365fa.webp'],
+  [/hackviser/i, 'hackviser.webp'],
+  [/simplilearn/i, 'simplilearn.webp'],
+  [/opswat/i, 'opswat.webp'],
+];
+export const issuerImage = (issuer: string): string | undefined => {
+  const hit = ISSUER_IMG.find(([re]) => re.test(issuer));
+  return hit ? `/assets/logos/${hit[1]}` : undefined;
+};
 
 const TECH: [RegExp, string][] = [
   [/^c#/i, 'csharp'],
